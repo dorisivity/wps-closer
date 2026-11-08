@@ -1,0 +1,13 @@
+[Unit]
+Description=A service to help you close WPS completely
+After=graphical.target
+
+[Service]
+WorkingDirectory=##HOME##/.local/share/wps-closer
+Type=exec
+KillMode=process
+Environment=
+ExecStart=##HOME##/.local/bin/wps-closer
+
+[Install]
+WantedBy=default.target
