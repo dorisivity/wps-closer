@@ -8,7 +8,7 @@ import signal
 import sys
 import logging
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s",  datefmt="%Y-%m-%d %H:%M:%S")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s",  datefmt="%Y-%m-%d %H:%M:%S", stream=sys.stderr)
 
 
 WPS_WM_NAME = "WPS Office"
