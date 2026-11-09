@@ -8,6 +8,8 @@ Type=exec
 KillMode=process
 Environment=
 ExecStart=##HOME##/.local/bin/wps-closer
+Restart=on-failure
+RestartSec=30
 
 [Install]
 WantedBy=default.target
