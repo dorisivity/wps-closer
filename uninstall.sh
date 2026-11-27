@@ -32,6 +32,8 @@ declare readonly INSTALL_DIR=${HOME}/.local/share/wps-closer
 declare readonly BIN_DIR=${HOME}/.local/bin
 declare readonly SYSTEMED_DIR=${HOME}/.config/systemd/user
 declare readonly SYSTEMED_FILE=wps-closer.service
+declare readonly AUTOSTART_DIR=${HOME}/.config/autostart
+declare readonly DESKTOP_FILE=wps-closer.desktop
 declare readonly RUNNING_FILE=${BIN_DIR}/wps-closer
 
 warn "stoping service"
@@ -52,5 +54,8 @@ rm -rf ${INSTALL_DIR:? err "INSTALL_DIR ${EMPTY_MSG}"}
 
 info "deleting systemd service file ${SYSTEMED_DIR}/${SYSTEMED_FILE}"
 rm -r ${SYSTEMED_DIR}/${SYSTEMED_FILE}
+
+info "deleting desktop file ${AUTOSTART_DIR}/${DESKTOP_FILE}"
+rm -r ${AUTOSTART_DIR}/${DESKTOP_FILE}
 
 ok "wps-closer has been uninstalled successfully"

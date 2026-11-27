@@ -1,6 +1,6 @@
 [Unit]
 Description=A service to help you close WPS completely
-After=graphical.target
+After=graphical-session.target
 
 [Service]
 WorkingDirectory=##HOME##/.local/share/wps-closer
@@ -9,7 +9,7 @@ KillMode=process
 Environment=
 ExecStart=##HOME##/.local/bin/wps-closer
 Restart=on-failure
-RestartSec=30
+RestartSec=5
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target

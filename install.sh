@@ -36,6 +36,8 @@ declare readonly LICENSE=./LICENSE
 declare readonly README=./README.md
 declare readonly SYSTEMED_DIR=${HOME}/.config/systemd/user
 declare readonly SYSTEMED_FILE=wps-closer.service
+declare readonly AUTOSTART_DIR=${HOME}/.config/autostart
+declare readonly DESKTOP_FILE=./wps-closer.desktop
 declare readonly SYSTEMED_EXAMPLE_FILE=./wps-closer.service.example
 declare readonly MAIN_FILE=${INSTALL_DIR:? err "INSTALL_DIR ${EMPTY_MSG}"}/src/wps_closer/__main__.py
 declare readonly RUNNING_FILE=${BIN_DIR}/wps-closer
@@ -63,11 +65,11 @@ ok "wps-closer has been installed successfully"
 warn "executing: systemctl --user deamon-reload" &&\
 systemctl --user daemon-reload
 
-warn "executing: systemctl --user enable ${SYSTEMED_FILE}" &&\
-systemctl --user enable ${SYSTEMED_FILE} &&\
-
 warn "executing: systemctl --user start ${SYSTEMED_FILE}" &&\
 systemctl --user start ${SYSTEMED_FILE} &&\
+
+warn "set: autostrat with desktop manager"
+cp -vr ${DESKTOP_FILE} ${AUTOSTART_DIR}
 
 info "You can use the following command to check it:"
 warn "systemctl --user status ${SYSTEMED_FILE}"
