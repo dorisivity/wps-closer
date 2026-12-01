@@ -15,7 +15,7 @@
 
 - **Watch WPS windows over X11** — reads the window manager's `_NET_CLIENT_LIST` via `python-xlib` and tracks `wpsoffice` windows.
 - **Kill on last close** — when the final WPS window is unmapped (closed), it runs `flatpak kill cn.wps.wps_365`.
-- **Runs as a systemd user service** — starts on login and auto-restarts on failure (`Restart=on-failure`, `RestartSec=5`).
+- **Runs as a systemd user service** — starts on login and auto-restarts
 - **Zero manual steps** — once installed it runs in the background; you just close the window as normal.
 - **Self-contained install** — runtime dependencies are vendored in `packages/`, so no venv or `pip` is required at runtime.
 - **One-line install / uninstall** — `install.sh` and `uninstall.sh` set up and tear down everything.
