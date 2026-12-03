@@ -11,6 +11,9 @@
 
 `wps-closer` is a small background daemon for X11. It watches the list of open windows and, as soon as the last `WPS Office` window is closed, it kills the WPS process. No GUI, no menu bar — it just runs and cleans up after you.
 
+## Screenshot
+![](./assets/Screenshot.png)
+
 ## Features
 
 - **Watch WPS windows over X11** — reads the window manager's `_NET_CLIENT_LIST` via `python-xlib` and tracks `wpsoffice` windows.
